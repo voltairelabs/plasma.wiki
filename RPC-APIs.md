@@ -1,1 +1,0 @@
-To make plasma wallet or app work, one can communicate with a local node through RPC calls like web3.js and Ethereum.
