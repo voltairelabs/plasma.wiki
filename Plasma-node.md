@@ -170,4 +170,6 @@ Here are types of a message used in the current implementation:
 
 ### Persistent data storage
 
-It uses [level db](https://github.com/Level/level) to store blocks, transactions, address-wise UTXOs, and pending transactions.
+This implementation needs persistent storage to store blockchain data, like blocks, transactions, UTXOs, and pending transactions. Currently, it is using [level db](https://github.com/Level/level) for the same.
+
+Some meta information is also stored in DB, like latest block and block details. It helps chain to sync faster, better, and efficiently. 
