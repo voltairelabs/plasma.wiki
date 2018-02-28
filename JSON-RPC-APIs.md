@@ -238,9 +238,33 @@ params: [
     - `sig1` - `DATA`, 65 bytes - signature for UTXO input 1
     - `sig2` - `DATA`, 65 bytes - signature for UTXO input 2
 
+**Example**
+
 ```js
-//Request
+// Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByHash","params":["0xd82e49df8e077be27e3e15e471a50c2d7a52235b3d31ed40af9326aeb1bfb478"],"id":67}'
+
+
+// Result
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "blknum1": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "txindex1": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "oindex1": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "blknum2": "0x",
+        "txindex2": "0x",
+        "oindex2": "0x",
+        "newowner1": "0x96c42c56fdb78294f96b0cfa33c92bed7d75f96a",
+        "amount1": "0x0000000000000000000000000000000000000000000000000de0b6b3a7640000",
+        "newowner2": "0x0000000000000000000000000000000000000000",
+        "amount2": "0x",
+        "fee": "0x",
+        "sig1": "0xfe1703db3dbb7b8b3ec788ff0b2560029fa3d19633b2d68c1a69ddd87f183f2141102b0201e73c463ae5555c61837bb14f49ebf64b669f7e2df5ce3ebb6b624500",
+        "sig2": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+}
 ```
 
 ### getUTXOs
@@ -265,6 +289,8 @@ Here is the structure for UTXO:
 * `txIndex` - `DATA`, 32 bytes - transaction index of an UTXO
 * `outputIndex` - `DATA`, 32 bytes - output index of an UTXO
 * `tx` - a transaction object, see [getTxByHash](#gettxbyhash)
+
+**Example**
 
 ```js
 // Request
@@ -337,6 +363,8 @@ params: [2, 0]
 - `root` - `DATA`, 32 bytes - root of the block
 - `leaf` - `DATA`, 32 bytes - value - `sha3` value for tx bytes`
 - `proof` - `DATA` - merkle proof of given block number and transaction index
+
+**Example**
 
 ```js
 // Request
