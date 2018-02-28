@@ -20,4 +20,99 @@ $ npm run authorized-dev
 $ npm run dev
 ```
 
-### JSON-RPC methods
+## JSON-RPC methods
+
+* [getLatestBlockNumber](#getLatestBlockNumber)
+* [getLatestBlock](#getLatestBlock)
+* [getBlockByNumber](#getBlockByNumber)
+* [getBlockByHash](#getBlockByHash)
+* [sendTx](#sendTx)
+* [getTxByHash](#getTxByHash)
+* [getUTXOs](#getUTXOs)
+* [getMerkleProof](#getMerkleProof)
+
+## JSON RPC API Reference
+
+### getLatestBlockNumber
+
+Get latest plasma block number
+
+**Parameters**
+
+None
+
+**Returns**
+
+`Integer` - The current block number
+
+
+**Example**
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getLatestBlockNumber","params":[],"id":67}'
+
+// Result
+{
+  "id":67,
+  "jsonrpc":"2.0",
+  "result": 7
+}
+```
+
+### getLatestBlock
+
+Get latest plasma block
+
+**Parameters**
+
+None
+
+**Returns**
+
+`Object` - A block object, or null when no latest block was found:
+
+* `number` - `QUANTITY` - block number
+* `hash` - `DATA` - 32 bytes - hash of the block
+* `header` - `Object` - a header object
+     - `number` - `DATA` - block number
+     - `root` - `DATA` - 32 bytes - root of the block - fixed merkle root (current depth: 16) of transaction hashes
+* `transactions` - `Array of Objects` - list of transactions - check [getTxByHash](#getTxByHash) for transaction object structure 
+
+**Example**
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getLatestBlock","params":[],"id":67}'
+
+// Result
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "number": 7,
+        "hash": "0xd82e49df8e077be27e3e15e471a50c2d7a52235b3d31ed40af9326aeb1bfb478",
+        "header": {
+            "number": "0x07",
+            "root": "0xf3227a90177afac4b31ee3120d6e4fdfdf500f8496fa7256786404570e16a741"
+        },
+        "transactions": [
+            {
+                "blknum1": "0x",
+                "txindex1": "0x",
+                "oindex1": "0x",
+                "blknum2": "0x",
+                "txindex2": "0x",
+                "oindex2": "0x",
+                "newowner1": "0x9fb29aac15b9a4b7f17c3385939b007540f4d791",
+                "amount1": "0x0000000000000000000000000000000000000000000000000de0b6b3a7640000",
+                "newowner2": "0x0000000000000000000000000000000000000000",
+                "amount2": "0x",
+                "fee": "0x",
+                "sig1": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "sig2": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        ]
+    }
+}
+```
