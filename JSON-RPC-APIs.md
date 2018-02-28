@@ -174,3 +174,66 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByHash","params":["0xd82
 **Result**
 
 See [getBlockByNumber](#getBlockByNumber)
+
+### sendTx
+
+Submit new transaction to plasma chain
+
+**parameters**
+
+`DATA` - signed raw transaction
+
+```
+params: [
+    "0xf8d9018080808080949fb29aac15b9a4b7f17...00000000000000000000000000000000"
+]
+```
+
+**Returns**
+
+`DATA`, 32 bytes - hash of transaction if successfully submitted. `0 bytes` ("0x") upon the failure.
+
+**Example**
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"sendTx","params":["0xf8d9018080808080949fb29aac15b9a4b7f17...00000000000000000000000000000000"],"id":67}'
+
+// result
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": "0xf3227a90177afac4b31ee3120d6e4fdfdf500f8496fa7256123404570e16a741"
+}
+```
+
+### getMerkleProof
+
+Get Merkle proof with block number and transaction index. One can generate their own if they have block data.
+
+**Parameters**
+```
+params: [2, 0]
+```
+
+**Results**
+
+- `root` - `DATA`, 32 bytes - root of the block
+- `leaf` - `DATA`, 32 bytes - value - `sha3` value for tx bytes`
+- `proof` - `DATA` - merkle proof of given block number and transaction index
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getMerkleProof","params":[2, 0],"id":1}'
+
+// Result
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": {
+        "root": "0xf3227a90177afac4b31ee3120d6e4fdfdf500f8496fa7256786404570e16a741",
+        "leaf": "0x0a9a6a27a99326deb30f75a4406c1deb752cdc1927fa9e7a4530d8905f3db015",
+        "proof": "0x00000000000000000000000000000000000000000000000000000....a60e7e1460a7299e3c6342a579626d2"
+    }
+}
+```
