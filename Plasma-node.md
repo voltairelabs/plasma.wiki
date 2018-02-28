@@ -150,7 +150,7 @@ Here are types of a message used in the current implementation:
 
   ```js
   {
-     type: 'TX:ADD',
+     type: 'ADD:TX',
      from: '192.0.0.1:8081',
      data: <RLP encoded transaction>
   }
