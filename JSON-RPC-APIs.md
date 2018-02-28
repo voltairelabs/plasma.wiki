@@ -116,3 +116,61 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getLatestBlock","params":[],"id"
     }
 }
 ```
+
+### getBlockByNumber
+
+Get plasma block object by number
+
+**Parameters**
+
+1. QUANTITY - integer of a block number
+
+```
+params: [
+   7
+]
+```
+
+**Returns**
+
+See [getBlockByNumber](#getBlockByNumber)
+
+**Example**
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByNumber","params":[7],"id":67}'
+```
+
+**Result**
+
+See [getBlockByNumber](#getBlockByNumber)
+
+### getBlockByHash
+
+Get plasma block by block hash
+
+**Parameters**
+
+1. DATA, 32 Bytes - hash or root of a transaction
+
+```
+params: [
+   "0xd82e49df8e077be27e3e15e471a50c2d7a52235b3d31ed40af9326aeb1bfb478"
+]
+```
+
+**Returns**
+
+See [getBlockByNumber](#getBlockByNumber)
+
+**Example**
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByHash","params":["0xd82e49df8e077be27e3e15e471a50c2d7a52235b3d31ed40af9326aeb1bfb478"],"id":67}'
+```
+
+**Result**
+
+See [getBlockByNumber](#getBlockByNumber)
