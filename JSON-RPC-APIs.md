@@ -22,14 +22,14 @@ $ npm run dev
 
 ## JSON-RPC methods
 
-* [getLatestBlockNumber](#getLatestBlockNumber)
-* [getLatestBlock](#getLatestBlock)
-* [getBlockByNumber](#getBlockByNumber)
-* [getBlockByHash](#getBlockByHash)
-* [sendTx](#sendTx)
-* [getTxByHash](#getTxByHash)
-* [getUTXOs](#getUTXOs)
-* [getMerkleProof](#getMerkleProof)
+* [getLatestBlockNumber](#getlatestblocknumber)
+* [getLatestBlock](#getlatestblock)
+* [getBlockByNumber](#getblockbynumber)
+* [getBlockByHash](#getblockbyhash)
+* [sendTx](#sendtx)
+* [getTxByHash](#gettxbyhash)
+* [getUTXOs](#getutxos)
+* [getMerkleProof](#getmerkleproof)
 
 ## JSON RPC API Reference
 
@@ -207,11 +207,127 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sendTx","params":["0xf8d90180808
 }
 ```
 
+### getTxByHash
+
+Get transaction by hash
+
+**Parameters**
+
+1. DATA, 32 Bytes - hash of a transaction
+
+```
+params: [
+   "0xd82e49df8e077be27e3e15e471a50c2d7a52235b3d31ed40af9326aeb1bfb478"
+]
+```
+
+**Returns**
+
+- `Object` - a transaction object or `null` if transaction doesn't exist
+    - `blknum1` - `DATA`, 32 bytes - block number for input 1
+    - `txindex1` - `DATA`, 32 bytes - transaction index for input 1
+    - `oindex1` - `DATA`, 32 bytes - output index for input 1
+    - `blknum2` - `DATA`, 32 bytes - block number for input 2
+    - `txindex2` - `DATA`, 32 bytes - transaction index for input 2
+    - `oindex2` - `DATA`, 32 bytes - output index for input 2
+    - `newowner1` - `DATA`, 20 bytes - address of a new owner 1
+    - `amount1` - `DATA`, 32 bytes - amount of output 1
+    - `newowner2` - `DATA`, 20 bytes - address of a new owner 2
+    - `amount2` - `DATA`, 32 bytes - amount of output 2
+    - `fee` - `DATA`, 32 bytes - fee of a transaction
+    - `sig1` - `DATA`, 65 bytes - signature for UTXO input 1
+    - `sig2` - `DATA`, 65 bytes - signature for UTXO input 2
+
+```js
+//Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByHash","params":["0xd82e49df8e077be27e3e15e471a50c2d7a52235b3d31ed40af9326aeb1bfb478"],"id":67}'
+```
+
+### getUTXOs
+
+Get UTXOs by given address 
+
+**Parameters**
+
+`DATA`, 20 bytes - address
+
+```
+params: ['0x9fb29aac15b9a4b7f17c3385939b007540f4d791']
+```
+
+**Results**
+
+- `Array of UTXOs` - list of UTXO objects
+
+Here is the structure for UTXO:
+
+* `blockNumber` - `DATA`, 32 bytes - block number of an UTXO
+* `txIndex` - `DATA`, 32 bytes - transaction index of an UTXO
+* `outputIndex` - `DATA`, 32 bytes - output index of an UTXO
+* `tx` - a transaction object, see [getTxByHash](#gettxbyhash)
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"getUTXOs","params":["0x9fb29aac15b9a4b7f17c3385939b007540f4d791"],"id":1}'
+
+// Result
+{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "result": [
+        {
+            "blockNumber": "0x0000000000000000000000000000000000000000000000000000000000000004",
+            "txIndex": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "outputIndex": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "tx": {
+                "blknum1": "0x",
+                "txindex1": "0x",
+                "oindex1": "0x",
+                "blknum2": "0x",
+                "txindex2": "0x",
+                "oindex2": "0x",
+                "newowner1": "0x9fb29aac15b9a4b7f17c3385939b007540f4d791",
+                "amount1": "0x0000000000000000000000000000000000000000000000000de0b6b3a7640000",
+                "newowner2": "0x0000000000000000000000000000000000000000",
+                "amount2": "0x",
+                "fee": "0x",
+                "sig1": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "sig2": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        },
+        {
+            "blockNumber": "0x0000000000000000000000000000000000000000000000000000000000000005",
+            "txIndex": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "outputIndex": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "tx": {
+                "blknum1": "0x",
+                "txindex1": "0x",
+                "oindex1": "0x",
+                "blknum2": "0x",
+                "txindex2": "0x",
+                "oindex2": "0x",
+                "newowner1": "0x9fb29aac15b9a4b7f17c3385939b007540f4d791",
+                "amount1": "0x0000000000000000000000000000000000000000000000000de0b6b3a7640000",
+                "newowner2": "0x0000000000000000000000000000000000000000",
+                "amount2": "0x",
+                "fee": "0x",
+                "sig1": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+                "sig2": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+        }
+    ]
+}
+```
+
 ### getMerkleProof
 
 Get Merkle proof with block number and transaction index. One can generate their own if they have block data.
 
 **Parameters**
+
+- `blockNumber` - `QUANTITY` - block number
+- `txIndex` - `QUANTITY` - transaction index in given block
+
 ```
 params: [2, 0]
 ```
