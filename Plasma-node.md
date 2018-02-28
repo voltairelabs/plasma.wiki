@@ -140,9 +140,9 @@ Here are types of a message used in the current implementation:
   }
   ```
 
-- TX:ADD
+- ADD:TX
 
-  This message is important for transaction pool. Whenever a node receives new transactions, it processes them and finally, broadcasts them using `TX:ADD` messages.
+  This message is important for transaction pool. Whenever a node receives new transactions, it processes them and finally, broadcasts them using `ADD:TX` messages.
 
   The receiver parses received transaction bytes `txBytes`, validates the transaction and adds into transaction pool.
 
