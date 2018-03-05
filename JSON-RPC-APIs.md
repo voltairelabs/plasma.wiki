@@ -133,7 +133,7 @@ params: [
 
 **Returns**
 
-See [getBlockByNumber](#getBlockByNumber)
+See [plasma_getBlockByNumber](#plasma_getblockbynumber)
 
 **Example**
 
@@ -144,7 +144,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"plasma_getBlockByNumber","params
 
 **Result**
 
-See [plasma_getBlockByNumber](#plasma_getBlockByNumber)
+See [plasma_getBlockByNumber](#plasma_getblockbynumber)
 
 ### plasma_getBlockByHash
 
@@ -162,7 +162,7 @@ params: [
 
 **Returns**
 
-See [plasma_getBlockByNumber](#plasma_getBlockByNumber)
+See [plasma_getBlockByNumber](#plasma_getblockbynumber)
 
 **Example**
 
@@ -173,7 +173,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"plasma_getBlockByHash","params":
 
 **Result**
 
-See [plasma_getBlockByNumber](#plasma_getBlockByNumber)
+See [plasma_getBlockByNumber](#plasma_getblockbynumber)
 
 ### plasma_sendTx
 
