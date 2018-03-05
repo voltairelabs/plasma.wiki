@@ -22,18 +22,18 @@ $ npm run dev
 
 ## JSON-RPC methods
 
-* [getLatestBlockNumber](#getlatestblocknumber)
-* [getLatestBlock](#getlatestblock)
-* [getBlockByNumber](#getblockbynumber)
-* [getBlockByHash](#getblockbyhash)
-* [sendTx](#sendtx)
-* [getTxByHash](#gettxbyhash)
-* [getUTXOs](#getutxos)
-* [getMerkleProof](#getmerkleproof)
+* [plasma_getLatestBlockNumber](#plasma_getlatestblocknumber)
+* [plasma_getLatestBlock](#plasma_getlatestblock)
+* [plasma_getBlockByNumber](#plasma_getblockbynumber)
+* [plasma_getBlockByHash](#plasma_getblockbyhash)
+* [plasma_sendTx](#plasma_sendtx)
+* [plasma_getTxByHash](#plasma_gettxbyhash)
+* [plasma_getUTXOs](#plasma_getutxos)
+* [plasma_getMerkleProof](#plasma_getmerkleproof)
 
 ## JSON RPC API Reference
 
-### getLatestBlockNumber
+### plasma_getLatestBlockNumber
 
 Get latest plasma block number
 
@@ -50,7 +50,7 @@ None
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getLatestBlockNumber","params":[],"id":67}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"plasma_getLatestBlockNumber","params":[],"id":67}'
 
 // Result
 {
@@ -60,7 +60,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getLatestBlockNumber","params":[
 }
 ```
 
-### getLatestBlock
+### plasma_getLatestBlock
 
 Get latest plasma block
 
@@ -83,7 +83,7 @@ None
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getLatestBlock","params":[],"id":67}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"plasma_getLatestBlock","params":[],"id":67}'
 
 // Result
 {
@@ -117,7 +117,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getLatestBlock","params":[],"id"
 }
 ```
 
-### getBlockByNumber
+### plasma_getBlockByNumber
 
 Get plasma block object by number
 
@@ -139,14 +139,14 @@ See [getBlockByNumber](#getBlockByNumber)
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByNumber","params":[7],"id":67}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"plasma_getBlockByNumber","params":[7],"id":67}'
 ```
 
 **Result**
 
-See [getBlockByNumber](#getBlockByNumber)
+See [plasma_getBlockByNumber](#plasma_getBlockByNumber)
 
-### getBlockByHash
+### plasma_getBlockByHash
 
 Get plasma block by block hash
 
@@ -162,20 +162,20 @@ params: [
 
 **Returns**
 
-See [getBlockByNumber](#getBlockByNumber)
+See [plasma_getBlockByNumber](#plasma_getBlockByNumber)
 
 **Example**
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByHash","params":["0xd82e49df8e077be27e3e15e471a50c2d7a52235b3d31ed40af9326aeb1bfb478"],"id":67}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"plasma_getBlockByHash","params":["0xd82e49df8e077be27e3e15e471a50c2d7a52235b3d31ed40af9326aeb1bfb478"],"id":67}'
 ```
 
 **Result**
 
-See [getBlockByNumber](#getBlockByNumber)
+See [plasma_getBlockByNumber](#plasma_getBlockByNumber)
 
-### sendTx
+### plasma_sendTx
 
 Submit new transaction to plasma chain
 
@@ -197,7 +197,7 @@ params: [
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"sendTx","params":["0xf8d9018080808080949fb29aac15b9a4b7f17...00000000000000000000000000000000"],"id":67}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"plasma_sendTx","params":["0xf8d9018080808080949fb29aac15b9a4b7f17...00000000000000000000000000000000"],"id":67}'
 
 // result
 {
@@ -207,7 +207,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"sendTx","params":["0xf8d90180808
 }
 ```
 
-### getTxByHash
+### plasma_getTxByHash
 
 Get transaction by hash
 
@@ -242,7 +242,7 @@ params: [
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByHash","params":["0xd82e49df8e077be27e3e15e471a50c2d7a52235b3d31ed40af9326aeb1bfb478"],"id":67}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"plasma_getBlockByHash","params":["0xd82e49df8e077be27e3e15e471a50c2d7a52235b3d31ed40af9326aeb1bfb478"],"id":67}'
 
 
 // Result
@@ -267,7 +267,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getBlockByHash","params":["0xd82
 }
 ```
 
-### getUTXOs
+### plasma_getUTXOs
 
 Get UTXOs by given address 
 
@@ -288,13 +288,13 @@ Here is the structure for UTXO:
 * `blockNumber` - `DATA`, 32 bytes - block number of an UTXO
 * `txIndex` - `DATA`, 32 bytes - transaction index of an UTXO
 * `outputIndex` - `DATA`, 32 bytes - output index of an UTXO
-* `tx` - a transaction object, see [getTxByHash](#gettxbyhash)
+* `tx` - a transaction object, see [plasma_getTxByHash](#plasma_gettxbyhash)
 
 **Example**
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getUTXOs","params":["0x9fb29aac15b9a4b7f17c3385939b007540f4d791"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"plasma_getUTXOs","params":["0x9fb29aac15b9a4b7f17c3385939b007540f4d791"],"id":1}'
 
 // Result
 {
@@ -345,7 +345,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"getUTXOs","params":["0x9fb29aac1
 }
 ```
 
-### getMerkleProof
+### plasma_getMerkleProof
 
 Get Merkle proof with block number and transaction index. One can generate their own if they have block data.
 
@@ -368,7 +368,7 @@ params: [2, 0]
 
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"getMerkleProof","params":[2, 0],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"plasma_getMerkleProof","params":[2, 0],"id":1}'
 
 // Result
 {
